@@ -4,15 +4,12 @@ name: Publish to npm
 # qontinui/ui-bridge's `.github/workflows/publish.yml`: npm trusted publishing
 # over GitHub OIDC, no stored NPM_TOKEN, and a provenance attestation.
 #
-# FIRST RUN IS BLOCKED ON TWO OPERATOR DECISIONS — do not push a tag until both
-# are settled (plan 2026-11-19-design-surface-defects-and-stale-records-found-by-the-design-loop-study,
-# open questions O1 and O2):
-#   - O1, the licence of the next release. npm `1.0.0` is MIT; this repository
-#     has been AGPL-3.0-or-later since 9ff6334. Which licence 1.3.0 ships under
-#     is the operator's call.
-#   - O2, the npm trusted-publisher policy. A first OIDC publish needs the
-#     policy for qontinui/qontinui-design-tokens + `.github/workflows/publish.yml`
-#     configured on npmjs.com (operator). Without it the publish step fails.
+# FIRST RUN NEEDS ONE OPERATOR SETTING (plan
+# 2026-11-19-design-surface-defects-and-stale-records-found-by-the-design-loop-study, O2):
+# the npm trusted-publisher policy for qontinui/qontinui-design-tokens +
+# `publish.yml` (no environment), configured on npmjs.com by a package
+# maintainer. Without it the publish step fails and nothing is published.
+# O1 (licence) is settled: MIT from 1.3.0, decision_record/design-tokens-is-mit-licensed.
 #
 # To release: bump `version` in package.json, commit and land it, then
 #   git tag design-tokens-v<version> && git push origin design-tokens-v<version>

@@ -68,7 +68,7 @@
     "css-variables",
     "design-system"
   ],
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "author": "Joshua Spinak",
   "repository": {
     "type": "git",

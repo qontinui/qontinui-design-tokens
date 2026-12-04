@@ -477,10 +477,12 @@ npm moves the `latest` dist-tag to whatever this workflow publishes, so
 publishing a lower non-prerelease version (a backport to an older line) would
 move `latest` backwards; backports are out of scope for this workflow.
 
-The first publish through this workflow waits on two operator decisions: the
-npm trusted-publisher policy for this repository and workflow on npmjs.com, and
-the licence of the next release (npm `1.0.0` is MIT; the repository is
-AGPL-3.0-or-later). Do not push a tag until both are settled.
+The first publish through this workflow needs the npm trusted-publisher policy
+for this repository and workflow configured on npmjs.com (package settings,
+Trusted Publisher: GitHub Actions, `qontinui` / `qontinui-design-tokens`,
+workflow `publish.yml`, no environment). Without it the publish step fails and
+nothing is published. The licence is settled: MIT from 1.3.0
+(`decision_record/design-tokens-is-mit-licensed`).
 
 ### Updating Consuming Projects
 
@@ -528,4 +530,4 @@ qontinui-design-tokens/
 
 ## License
 
-Licensed under the GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later). See [LICENSE](LICENSE) for full terms.
+Licensed under the MIT License from version 1.3.0 on. See [LICENSE](LICENSE). Contributions are made under a DCO sign-off; see [CONTRIBUTING.md](CONTRIBUTING.md).
