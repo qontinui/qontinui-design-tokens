@@ -120,13 +120,18 @@ jobs:
             attempt=$((attempt + 1))
             # --prefer-online revalidates npm's local packument cache, so a
             # cached "no such version" answer is never served back to a retry.
-            if out="$(npm view "@qontinui/design-tokens@$want" version --prefer-online 2>&1)"; then
-              got="$out"; err=''
+            # stderr goes to a file, so an `npm warn` line on a successful read
+            # cannot pollute the version compared below. `timeout` bounds one
+            # read, so a hung fetch cannot carry the step far past the deadline.
+            errfile="$RUNNER_TEMP/npm-view.err"
+            if got="$(timeout -k 5 60 npm view "@qontinui/design-tokens@$want" version --prefer-online 2>"$errfile")"; then
+              err=''
             else
-              got=''; err="$out"
+              got=''; err="$(cat "$errfile")"
+              [ -n "$err" ] || err='npm view timed out or exited non-zero with no output'
             fi
             if [ "$got" = "$want" ]; then
-              echo "npm serves @qontinui/design-tokens@$got (attempt $attempt, $(( $(date +%s) - start ))s after publish)"
+              echo "npm serves @qontinui/design-tokens@$got (attempt $attempt, $(( $(date +%s) - start ))s after this step started)"
               exit 0
             fi
             now="$(date +%s)"
