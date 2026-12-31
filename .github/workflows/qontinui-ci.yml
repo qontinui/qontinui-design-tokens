@@ -43,6 +43,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Upgrade npm
+        # Same npm line as publish.yml, so this `npm ci` accepts what the
+        # release job's will.
+        run: npm install --global npm@^11
       - name: Install dependencies
         # No `npm install` fallback: it turns a lock file that disagrees with
         # package.json into a green run, and publish.yml's strict `npm ci` then
